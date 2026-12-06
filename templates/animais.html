@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Animais | ONG do Amor{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3"><div><h1 class="h2 mb-1">Animais</h1><p class="text-secondary mb-0">Cadastro e acompanhamento dos animais.</p></div><a class="btn btn-primary" href="{{ url_for('novo_animal') }}">+ Cadastrar animal</a></div>
+<form class="row g-2 mb-3"><div class="col-sm-8 col-md-5"><label class="visually-hidden" for="q">Buscar pelo nome</label><input class="form-control" id="q" name="q" value="{{ termo }}" placeholder="Buscar pelo nome"></div><div class="col-auto"><button class="btn btn-outline-primary">Buscar</button></div></form>
+<div class="card p-2"><div class="table-responsive"><table class="table align-middle mb-0"><thead><tr><th>Nome</th><th>Espécie</th><th>Sexo</th><th>Status</th><th>Ação</th></tr></thead><tbody>
+{% for animal in animais %}<tr><td class="fw-semibold">{{ animal.nome }}</td><td>{{ animal.especie }}</td><td>{{ animal.sexo }}</td><td><span class="badge text-bg-info status">{{ animal.status }}</span></td><td><a class="btn btn-sm btn-outline-primary" href="{{ url_for('editar_animal', animal_id=animal.id) }}">Visualizar / editar</a></td></tr>
+{% else %}<tr><td colspan="5" class="text-center text-secondary py-4">Nenhum animal encontrado.</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block title %}{{ 'Editar' if animal else 'Novo' }} animal | ONG do Amor{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-8"><div class="card p-4">
+<h1 class="h2">{{ 'Editar animal' if animal else 'Cadastrar animal' }}</h1><p class="text-secondary">Preencha as informações conhecidas. A idade pode ficar em branco.</p>
+<form method="post">
+<div class="row g-3">
+<div class="col-md-6"><label class="form-label" for="nome">Nome *</label><input class="form-control" id="nome" name="nome" maxlength="80" value="{{ animal.nome if animal else '' }}" required></div>
+<div class="col-md-6"><label class="form-label" for="especie">Espécie *</label><select class="form-select" id="especie" name="especie" required>{% for v in ['Cão','Gato'] %}<option {% if animal and animal.especie==v %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></div>
+<div class="col-md-4"><label class="form-label" for="sexo">Sexo *</label><select class="form-select" id="sexo" name="sexo" required>{% for v in ['Fêmea','Macho','Não informado'] %}<option {% if animal and animal.sexo==v %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></div>
+<div class="col-md-4"><label class="form-label" for="idade_meses">Idade (meses)</label><input class="form-control" id="idade_meses" name="idade_meses" type="number" min="0" max="600" value="{{ animal.idade_meses if animal and animal.idade_meses is not none else '' }}"></div>
+<div class="col-md-4"><label class="form-label" for="porte">Porte *</label><select class="form-select" id="porte" name="porte" required>{% for v in ['Pequeno','Médio','Grande'] %}<option {% if animal and animal.porte==v %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></div>
+<div class="col-12"><label class="form-label" for="descricao">Descrição</label><textarea class="form-control" id="descricao" name="descricao" rows="3">{{ animal.descricao if animal else '' }}</textarea></div>
+<div class="col-12"><label class="form-label" for="foto_url">Link da foto (opcional)</label><input class="form-control" id="foto_url" name="foto_url" type="url" value="{{ animal.foto_url if animal and animal.foto_url else '' }}" placeholder="https://..."></div>
+<div class="col-md-6"><label class="form-label" for="status">Status *</label><select class="form-select" id="status" name="status" required>{% for v in ['Disponível','Em processo de adoção','Adotado'] %}<option {% if animal and animal.status==v %}selected{% elif not animal and v=='Disponível' %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></div>
+</div><div class="mt-4"><button class="btn btn-primary" type="submit">Salvar</button> <a class="btn btn-outline-secondary" href="{{ url_for('animais') }}">Voltar</a></div>
+</form></div></div></div>
+{% endblock %}

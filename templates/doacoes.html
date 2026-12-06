@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block title %}Doações | ONG do Amor{% endblock %}
+{% block content %}
+<h1 class="h2">Doações</h1><p class="text-secondary">Registre doações recebidas pela organização.</p>
+<div class="card p-4 mb-4"><h2 class="h5">Nova doação</h2><form method="post" class="row g-3">
+<div class="col-md-4"><label class="form-label" for="tipo">Tipo *</label><select class="form-select" id="tipo" name="tipo" required><option>Financeira</option><option>Material</option></select></div>
+<div class="col-md-8"><label class="form-label" for="descricao">Descrição *</label><input class="form-control" id="descricao" name="descricao" required maxlength="200" placeholder="Ex.: contribuição para alimentação"></div>
+<div class="col-md-4"><label class="form-label" for="valor">Valor em R$ (financeira)</label><input class="form-control" id="valor" name="valor" type="number" min="0.01" step="0.01"></div>
+<div class="col-md-4"><label class="form-label" for="quantidade">Quantidade (material)</label><input class="form-control" id="quantidade" name="quantidade" type="number" min="0.01" step="0.01"></div>
+<div class="col-md-4"><label class="form-label" for="unidade">Unidade</label><input class="form-control" id="unidade" name="unidade" placeholder="Ex.: kg, pacote"></div>
+<div class="col-md-6"><label class="form-label" for="nome_doador">Doador (opcional)</label><input class="form-control" id="nome_doador" name="nome_doador" maxlength="100"></div>
+<div class="col-12"><button class="btn btn-primary">Registrar doação</button></div>
+</form></div>
+<div class="card p-2"><div class="table-responsive"><table class="table align-middle mb-0"><thead><tr><th>Data</th><th>Tipo</th><th>Descrição</th><th>Informação</th><th>Doador</th></tr></thead><tbody>
+{% for d in doacoes %}<tr><td>{{ d.data_recebimento.strftime('%d/%m/%Y') }}</td><td>{{ d.tipo }}</td><td>{{ d.descricao }}</td><td>{% if d.tipo=='Financeira' %}R$ {{ '%.2f'|format(d.valor or 0) }}{% else %}{{ d.quantidade }} {{ d.unidade or '' }}{% endif %}</td><td>{{ d.nome_doador or 'Não informado' }}</td></tr>
+{% else %}<tr><td colspan="5" class="text-center text-secondary py-4">Nenhuma doação registrada.</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}

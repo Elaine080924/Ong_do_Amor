@@ -1,0 +1,13 @@
+:root { --blue: #247ba0; --navy: #17445c; --pale: #eaf6fb; --ink: #243746; }
+body { background: #f5f8fa; color: var(--ink); font-family: system-ui, sans-serif; }
+.navbar { background: var(--navy); }
+.navbar-brand, .navbar .nav-link { color: white !important; }
+.brand-mark { font-weight: 800; letter-spacing: .3px; }
+.hero { background: linear-gradient(120deg, #e6f5fb, #fff); border: 1px solid #d5eaf3; }
+.card { border: 1px solid #e3ebef; border-radius: 14px; box-shadow: 0 5px 18px rgba(30,70,90,.05); }
+.btn-primary { background: var(--blue); border-color: var(--blue); }
+.btn-primary:hover { background: var(--navy); border-color: var(--navy); }
+.form-label { font-weight: 600; }
+.table thead th { background: var(--pale); color: var(--navy); }
+.status { font-size: .82rem; }
+footer { color: #637783; }

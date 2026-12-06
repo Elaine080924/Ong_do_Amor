@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block title %}Adoções | ONG do Amor{% endblock %}
+{% block content %}
+<h1 class="h2">Adoções</h1><p class="text-secondary">Registre o interesse e acompanhe o andamento de cada solicitação.</p>
+<div class="card p-4 mb-4"><h2 class="h5">Nova solicitação</h2>
+<form method="post" class="row g-3">
+<div class="col-md-6"><label class="form-label" for="animal_id">Animal disponível *</label><select class="form-select" id="animal_id" name="animal_id" required><option value="">Selecione</option>{% for a in animais %}<option value="{{ a.id }}">{{ a.nome }} ({{ a.especie }})</option>{% endfor %}</select></div>
+<div class="col-md-6"><label class="form-label" for="nome_interessado">Nome do interessado *</label><input class="form-control" id="nome_interessado" name="nome_interessado" required maxlength="100"></div>
+<div class="col-md-6"><label class="form-label" for="telefone">Telefone *</label><input class="form-control" id="telefone" name="telefone" required maxlength="30"></div>
+<div class="col-md-6"><label class="form-label" for="email">E-mail (opcional)</label><input class="form-control" id="email" name="email" type="email"></div>
+<div class="col-12"><button class="btn btn-primary">Registrar interesse</button></div>
+</form></div>
+<div class="card p-2"><div class="table-responsive"><table class="table align-middle mb-0"><thead><tr><th>Animal</th><th>Interessado</th><th>Data</th><th>Status</th><th>Atualizar etapa</th></tr></thead><tbody>
+{% for a in adocoes %}<tr><td>{{ a.animal.nome }}</td><td>{{ a.nome_interessado }}</td><td>{{ a.data_solicitacao.strftime('%d/%m/%Y') }}</td><td>{{ a.status }}</td><td><form method="post" action="{{ url_for('atualizar_adocao', adocao_id=a.id) }}" class="d-flex gap-2"><label class="visually-hidden" for="status-{{ a.id }}">Status</label><select class="form-select form-select-sm" id="status-{{ a.id }}" name="status">{% for s in ['Em análise','Aprovado','Recusado','Concluído'] %}<option {% if a.status==s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select><button class="btn btn-sm btn-outline-primary">Salvar</button></form></td></tr>
+{% else %}<tr><td colspan="5" class="text-center text-secondary py-4">Nenhuma solicitação registrada.</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}

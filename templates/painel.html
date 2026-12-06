@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Painel | ONG do Amor{% endblock %}
+{% block content %}
+<section class="hero rounded-4 p-4 p-md-5 mb-4"><h1 class="display-6 fw-bold">Cuidar também é organizar. 🐾</h1><p class="lead mb-0">Acompanhe os registros da ONG do Amor em um só lugar.</p></section>
+<div class="row g-3 mb-4">
+{% for numero, legenda in [(total_animais, "Animais cadastrados"), (disponiveis, "Disponíveis para adoção"), (adocoes, "Solicitações de adoção"), (doacoes, "Doações registradas")] %}
+<div class="col-6 col-lg-3"><div class="card p-3 h-100"><div class="h2 mb-1">{{ numero }}</div><div class="text-secondary">{{ legenda }}</div></div></div>
+{% endfor %}
+</div>
+<div class="row g-3">
+<div class="col-md-4"><a class="card p-4 text-decoration-none text-dark h-100" href="{{ url_for('animais') }}"><h2 class="h5">🐶 Animais</h2><p class="mb-0 text-secondary">Cadastre, consulte e atualize os animais.</p></a></div>
+<div class="col-md-4"><a class="card p-4 text-decoration-none text-dark h-100" href="{{ url_for('adocoes') }}"><h2 class="h5">🏡 Adoções</h2><p class="mb-0 text-secondary">Registre interessados e acompanhe etapas.</p></a></div>
+<div class="col-md-4"><a class="card p-4 text-decoration-none text-dark h-100" href="{{ url_for('doacoes') }}"><h2 class="h5">💙 Doações</h2><p class="mb-0 text-secondary">Registre contribuições financeiras e materiais.</p></a></div>
+</div>
+{% endblock %}

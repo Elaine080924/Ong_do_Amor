@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block title %}Entrar | ONG do Amor{% endblock %}
+{% block content %}
+<div class="row justify-content-center align-items-center" style="min-height:65vh">
+ <div class="col-md-6 col-lg-5">
+  <div class="card p-4 p-md-5">
+   <div class="text-center mb-4"><div class="display-5">🐾</div><h1 class="h3">Bem-vindo à ONG do Amor</h1><p class="text-secondary">Organização e cuidado em um só lugar.</p></div>
+   <form method="post">
+    <div class="mb-3"><label class="form-label" for="email">E-mail</label><input class="form-control" id="email" name="email" type="email" required autocomplete="username"></div>
+    <div class="mb-3"><label class="form-label" for="senha">Senha</label><input class="form-control" id="senha" name="senha" type="password" required autocomplete="current-password"></div>
+    <button class="btn btn-primary w-100" type="submit">Entrar</button>
+   </form>
+   {% if not primeiro_usuario_existe %}
+   <p class="small text-secondary mt-3 mb-0">Primeiro acesso? <a href="{{ url_for('criar_primeiro_usuario') }}">Criar conta de diretor</a></p>
+   {% endif %}
+  </div>
+ </div>
+</div>
+{% endblock %}
