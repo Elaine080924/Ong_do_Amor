@@ -69,6 +69,15 @@ ong-do-amor/
 │   └── style.css
 └── templates/
 ```
+## Implantação e monitoramento
+
+O sistema foi publicado na plataforma Render, utilizando Gunicorn para executar a aplicação Flask e PostgreSQL como banco de dados de produção.
+
+**Acesso público:** https://ong-do-amor.onrender.com
+
+O monitoramento de disponibilidade é realizado pelo UptimeRobot, com verificações HTTP a cada 5 minutos e notificações por e-mail em caso de indisponibilidade.
+
+A implantação foi validada por meio de testes de login, cadastro de animais, registro de adoções, registro de doações e persistência dos dados após atualização da página e novo acesso.
 
 ## Licença
 Projeto acadêmico. Defina uma licença antes de aceitar contribuições ou redistribuir.
