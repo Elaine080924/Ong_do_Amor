@@ -166,7 +166,7 @@ def novo_animal():
             "porte": ["Pequeno", "Médio", "Grande"],
             "status": ["Disponível", "Em processo de adoção", "Adotado"]
         }
-        if (not nome or len(nome) > 80 or especie not in permitidos["especie"]
+        if (len(nome) < 2 or len(nome) > 80 or especie not in permitidos["especie"]
             or sexo not in permitidos["sexo"] or porte not in permitidos["porte"]
             or status not in permitidos["status"]):
             flash("Confira os campos obrigatórios e tente novamente.", "danger")
@@ -194,7 +194,11 @@ def editar_animal(animal_id):
         sexo = request.form.get("sexo")
         porte = request.form.get("porte")
         status = request.form.get("status")
-        if not nome or especie not in ["Cão", "Gato"] or sexo not in ["Macho", "Fêmea", "Não informado"] or porte not in ["Pequeno", "Médio", "Grande"] or status not in ["Disponível", "Em processo de adoção", "Adotado"]:
+        if (len(nome) < 2 or len(nome) > 80
+                or especie not in ["Cão", "Gato"]
+                or sexo not in ["Macho", "Fêmea", "Não informado"]
+                or porte not in ["Pequeno", "Médio", "Grande"]
+                or status not in ["Disponível", "Em processo de adoção", "Adotado"]):
             flash("Confira os campos obrigatórios.", "danger")
         else:
             idade = request.form.get("idade_meses", "").strip()
